@@ -1,0 +1,10 @@
+# Keep original WordPress export and zip archives out of GitHub repo
+saveweb2zip-com-imovelindaiatuba-wordpress-com/
+chacara-indaiatuba.zip
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

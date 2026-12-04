@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Explicitly allow AI search & answer engine crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# DOMAIN_PLACEHOLDER: atualizar domínio após deploy na Vercel
+Sitemap: https://chacara-indaiatuba.vercel.app/sitemap.xml
