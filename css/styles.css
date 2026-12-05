@@ -278,8 +278,12 @@ dd {
   color: var(--accent-forest);
 }
 
-.header-cta {
+.header-note {
   display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  white-space: nowrap;
 }
 
 /* Buttons */
@@ -636,6 +640,7 @@ dd {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+  max-width: 58rem;
 }
 
 .table-wrap {
@@ -895,7 +900,7 @@ dd {
   color: var(--accent-forest);
 }
 
-/* Sticky Mobile CTA Bar */
+/* Sticky Responsive CTA Bar */
 .mobile-sticky-bar {
   position: fixed;
   left: 0;
@@ -906,12 +911,25 @@ dd {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
-  padding: 0.65rem var(--gutter) calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  padding: 0.65rem 0 calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s ease, opacity 0.25s ease;
+}
+
+.mobile-sticky-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-sticky-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .mobile-bar-price {
@@ -928,7 +946,7 @@ dd {
 }
 
 .mobile-bar-price span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -937,7 +955,7 @@ dd {
 
 .mobile-sticky-bar .btn {
   min-height: 44px;
-  padding: 0.65rem 1.15rem;
+  padding: 0.65rem 1.25rem;
   font-size: 0.875rem;
   flex-shrink: 0;
 }
@@ -1055,18 +1073,25 @@ dd {
 }
 
 @media (min-width: 768px) {
-  body {
-    padding-bottom: 0;
+  .header-note {
+    display: inline-block;
   }
 
-  .mobile-sticky-bar {
-    display: none;
+  .header-actions {
+    gap: 0.9rem;
   }
 
-  .header-cta {
-    display: inline-flex;
-    min-height: 40px;
-    padding: 0.5rem 1.05rem;
+  .mobile-bar-price {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.85rem;
+  }
+
+  .mobile-bar-price strong {
+    font-size: 1.45rem;
+  }
+
+  .mobile-bar-price span {
     font-size: 0.85rem;
   }
 
@@ -1079,9 +1104,8 @@ dd {
     gap: 1rem;
   }
 
-  .specs-layout {
-    grid-template-columns: 1.15fr 0.85fr;
-    align-items: start;
+  .specs-table th {
+    width: 34%;
   }
 
   .location-grid {
@@ -1104,8 +1128,8 @@ dd {
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 1.65rem;
-    font-size: 0.9rem;
+    gap: 1.3rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--ink-secondary);
   }

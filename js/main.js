@@ -58,3 +58,38 @@
     if (e.key === "ArrowRight") render(currentIndex + 1);
   });
 })();
+
+/* Responsive sticky bottom bar — hidden while at top / Hero CTA is visible */
+(function () {
+  const stickyBar = document.querySelector(".mobile-sticky-bar");
+  const heroCta = document.querySelector(".hero-actions");
+  if (!stickyBar || !heroCta) return;
+
+  function setVisible(show) {
+    stickyBar.classList.toggle("is-visible", show);
+    stickyBar.setAttribute("aria-hidden", show ? "false" : "true");
+  }
+
+  function updateVisibility() {
+    const rect = heroCta.getBoundingClientRect();
+    const header = document.querySelector(".site-header");
+    const headerH = header ? header.offsetHeight : 64;
+    const pastHeroCta = rect.top <= headerH + 16;
+    setVisible(pastHeroCta);
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateVisibility();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateVisibility, { passive: true });
+  updateVisibility();
+})();
